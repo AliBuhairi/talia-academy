@@ -1,0 +1,21 @@
+name: unpack
+on:
+  push:
+    paths: ['talia-site.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -o talia-site.zip
+          git rm -q talia-site.zip
+          git config user.name 'github-actions'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -A
+          git commit -m "Deploy talia-academy site"
+          git push
